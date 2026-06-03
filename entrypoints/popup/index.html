@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma Frame Portal</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <h1>Figma Frame Portal</h1>
+        <a href="#" id="open-options" class="popup__link">Settings</a>
+      </header>
+
+      <p id="token-warning" class="popup__warning" hidden>
+        Add your Figma token in
+        <a href="#" id="open-options-warn">Settings</a>
+        first.
+      </p>
+
+      <label class="popup__label" for="figma-url">Figma link</label>
+      <textarea
+        id="figma-url"
+        class="popup__input"
+        rows="3"
+        placeholder="https://www.figma.com/design/…?node-id=…"
+      ></textarea>
+
+      <div class="popup__row">
+        <button type="button" id="paste-btn" class="popup__btn popup__btn--secondary">
+          Paste
+        </button>
+      </div>
+
+      <p id="session-info" class="popup__session" hidden></p>
+
+      <div class="popup__actions">
+        <button type="button" id="open-btn" class="popup__btn popup__btn--primary">
+          Open portal
+        </button>
+        <button type="button" id="refresh-btn" class="popup__btn popup__btn--secondary" disabled>
+          Refresh
+        </button>
+        <button type="button" id="close-btn" class="popup__btn popup__btn--secondary" disabled>
+          Close
+        </button>
+      </div>
+
+      <p id="error" class="popup__error" hidden></p>
+
+      <p class="popup__hint">
+        Copy a link to a specific frame or component in Figma. Use 100% browser zoom for 1:1 comparison.
+      </p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma Frame Portal — Settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="options">
+      <h1>Figma Frame Portal Settings</h1>
+
+      <section class="options__section">
+        <h2>Figma personal access token</h2>
+        <ol class="options__steps">
+          <li>Open Figma → Settings → Security → Personal access tokens</li>
+          <li>Create a <strong>personal access token</strong> with <code>file_content:read</code> (or <code>files:read</code>)</li>
+          <li>Paste the full token (usually starts with <code>figd_</code>)</li>
+          <li>Paste it below and save</li>
+        </ol>
+
+        <label class="options__label" for="figma-token">Access token</label>
+        <input
+          id="figma-token"
+          class="options__input"
+          type="password"
+          autocomplete="off"
+          placeholder="figd_…"
+        />
+
+        <div class="options__actions">
+          <button type="button" id="save-btn" class="options__btn options__btn--primary">
+            Save &amp; validate
+          </button>
+          <button type="button" id="clear-btn" class="options__btn options__btn--secondary">
+            Clear token
+          </button>
+        </div>
+
+        <p id="status" class="options__status" hidden></p>
+      </section>
+
+      <section class="options__section">
+        <h2>Comparison tips</h2>
+        <ul>
+          <li>Use <strong>100% browser zoom</strong> for true 1:1 pixel comparison.</li>
+          <li>Copy the link to the specific frame or component (must include <code>node-id</code>).</li>
+          <li>The portal shows Figma’s PNG export — refresh after design changes.</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

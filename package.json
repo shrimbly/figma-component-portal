@@ -1,0 +1,21 @@
+{
+  "name": "figma-frame-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Draggable 1:1 Figma component overlay for side-by-side UI comparison",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "wxt prepare && tsc --noEmit",
+    "postinstall": "wxt prepare",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5",
+    "wxt": "^0.20.26"
+  }
+}
