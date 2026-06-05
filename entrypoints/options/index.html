@@ -8,15 +8,20 @@
   </head>
   <body>
     <main class="options">
-      <h1>Figma Frame Portal Settings</h1>
+      <header class="options__header">
+        <h1>Settings</h1>
+      </header>
 
       <section class="options__section">
-        <h2>Figma personal access token</h2>
+        <div class="options__section-head">
+          <h2>Figma token</h2>
+        </div>
         <ol class="options__steps">
-          <li>Open Figma → Settings → Security → Personal access tokens</li>
-          <li>Create a <strong>personal access token</strong> with <code>file_content:read</code> (or <code>files:read</code>)</li>
+          <li>Open Figma personal access tokens.</li>
+          <li>Create a token with <code>file_content:read</code>.</li>
+          <li><code>files:read</code> also works.</li>
           <li>Paste the full token (usually starts with <code>figd_</code>)</li>
-          <li>Paste it below and save</li>
+          <li>Paste it below and save.</li>
         </ol>
 
         <label class="options__label" for="figma-token">Access token</label>
@@ -41,11 +46,12 @@
       </section>
 
       <section class="options__section">
-        <h2>Comparison tips</h2>
+        <div class="options__section-head">
+          <h2>Comparison tips</h2>
+        </div>
         <ul>
-          <li>Use <strong>100% browser zoom</strong> for true 1:1 pixel comparison.</li>
-          <li>Copy the link to the specific frame or component (must include <code>node-id</code>).</li>
-          <li>The portal shows Figma’s PNG export — refresh after design changes.</li>
+          <li>Copy a frame or component link with <code>node-id</code>.</li>
+          <li>Refresh after design changes.</li>
         </ul>
       </section>
     </main>

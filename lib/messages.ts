@@ -23,18 +23,23 @@ export type BackgroundRequest =
   | { type: "portal:refresh" }
   | { type: "portal:close" }
   | { type: "portal:get-session" }
+  | { type: "portal:get-page-background" }
+  | { type: "portal:open-options" }
   | { type: "figma:validate-token"; token: string }
   | { type: "figma:get-token" };
 
 export type BackgroundResponse =
   | { ok: true; session?: PortalSession | null }
   | { ok: false; error: string }
-  | { ok: true; email?: string; handle?: string };
+  | { ok: true; email?: string; handle?: string }
+  | { ok: true; color?: string };
 
 export type ContentMessage =
   | { type: "portal:show"; payload: PortalShowPayload }
   | { type: "portal:hide" }
-  | { type: "portal:request-refresh" };
+  | { type: "portal:request-refresh" }
+  | { type: "portal:get-page-background" }
+  | { type: "launcher:toggle" };
 
 export type PopupState = {
   hasSession: boolean;

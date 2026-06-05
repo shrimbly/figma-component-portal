@@ -139,12 +139,10 @@ export class PortalHost {
       <style>${PORTAL_STYLES}</style>
       <style>${RULER_STYLES}</style>
       <div class="portal" role="dialog" aria-label="Figma frame portal" tabindex="0" data-drag-surface>
-        <div class="portal__controls portal__controls--top">
-          <span class="portal__title"></span>
-          <div class="portal__actions">
-            <button type="button" class="portal__btn" data-refresh title="Refresh from Figma">↻</button>
-            <button type="button" class="portal__btn" data-close title="Close portal">×</button>
-          </div>
+        <span class="portal__title"></span>
+        <div class="portal__actions">
+          <button type="button" class="portal__btn" data-refresh title="Refresh from Figma">↻</button>
+          <button type="button" class="portal__btn" data-close title="Close portal">×</button>
         </div>
         <div class="portal__canvas">
           <img class="portal__img" alt="" draggable="false" />
@@ -395,7 +393,7 @@ const PORTAL_STYLES = `
     background: transparent;
     overflow: visible;
     pointer-events: auto;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
     font-size: 12px;
     cursor: grab;
     touch-action: none;
@@ -428,17 +426,20 @@ const PORTAL_STYLES = `
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 8px;
-    background: rgba(20, 20, 20, 0.28);
-    color: #f5f5f5;
-    backdrop-filter: blur(4px);
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #f2f2f0;
+    color: #1c1c1e;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.12s ease;
   }
 
   .portal--ui-visible .portal__controls,
-  .portal:focus-within .portal__controls {
+  .portal--ui-visible .portal__actions,
+  .portal:focus-within .portal__controls,
+  .portal:focus-within .portal__actions {
     opacity: 1;
     pointer-events: auto;
   }
@@ -446,48 +447,77 @@ const PORTAL_STYLES = `
   .portal__controls--top {
     bottom: 100%;
     justify-content: space-between;
-    border-radius: 6px;
+    border-radius: 14px 14px 0 0;
   }
 
   .portal__controls--bottom {
     top: 100%;
     justify-content: space-between;
-    border-radius: 6px;
+    border-radius: 0 0 14px 14px;
     font-size: 11px;
-    color: #e5e5e5;
+    color: #767674;
     cursor: default;
   }
 
   .portal__title {
-    flex: 1;
-    min-width: 0;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 4px);
+    z-index: 3;
+    max-width: min(360px, 100%);
+    color: #0a84ff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow:
+      0 1px 2px rgba(255, 255, 255, 0.9),
+      0 0 8px rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 600;
+    pointer-events: none;
   }
 
   .portal__actions {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 4px);
+    z-index: 4;
     display: flex;
     gap: 4px;
-    flex-shrink: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
   }
 
   .portal__btn {
-    width: 24px;
-    height: 24px;
-    border: none;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #d7d7d2;
+    border-radius: 9px;
+    background: #fff;
+    color: #1c1c1e;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 700;
     line-height: 1;
     padding: 0;
   }
 
   .portal__btn:hover {
-    background: rgba(255, 255, 255, 0.28);
+    border-color: #bdbdb7;
+    background: #fbfbfa;
+  }
+
+  .portal__btn[data-refresh] {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+  }
+
+  .portal__btn[data-refresh]:hover {
+    border-color: #000;
+    background: #000;
   }
 
   .portal__opacity {
@@ -499,7 +529,7 @@ const PORTAL_STYLES = `
 
   .portal__opacity input {
     width: 72px;
-    accent-color: #a78bfa;
+    accent-color: #111;
   }
 
   .portal__size {
